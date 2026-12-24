@@ -1,0 +1,5 @@
+export function Pagination({ page, totalPages, onPageChange }) {
+  if (totalPages <= 1) return null;
+  const buttonClass = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-lightblue px-3 text-base font-semibold text-navy transition duration-300 hover:bg-bgsoft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky disabled:cursor-not-allowed disabled:opacity-50";
+  return <nav className="mt-10 flex flex-wrap items-center justify-center gap-2" aria-label="Packages pages"><button className={buttonClass} type="button" onClick={() => onPageChange(page - 1)} disabled={page <= 1} aria-label="Previous page">Previous</button>{Array.from({ length: totalPages }, (_, index) => index + 1).map(number => <button className={`${buttonClass} ${number === page ? "border-navy bg-navy text-white hover:bg-navy" : "bg-white"}`} type="button" onClick={() => onPageChange(number)} aria-current={number === page ? "page" : undefined} key={number}>{number}</button>)}<button className={buttonClass} type="button" onClick={() => onPageChange(page + 1)} disabled={page >= totalPages} aria-label="Next page">Next</button></nav>;
+}

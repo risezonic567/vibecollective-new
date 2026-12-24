@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export function ThemeCard({ theme }) {
+  return <article className="group overflow-hidden rounded-2xl border border-lightblue bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"><Link className="block min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky" href={`/themes/${theme.slug}`}><div className="flex h-40 items-end bg-lightblue p-4 text-sm text-sky">{theme.name} holiday photo</div><div className="p-5"><p className="text-sm font-semibold uppercase tracking-wide text-sky">{theme.type} · about {theme.avgDuration} days</p><h2 className="mt-2 font-heading text-2xl font-semibold text-navy">{theme.name}</h2><p className="mt-2 line-clamp-3 text-base leading-relaxed text-sky">{theme.description}</p><p className="mt-4 text-sm text-sky">{theme.packageCount} {theme.packageCount === 1 ? "package" : "packages"}</p><span className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-navy transition duration-300 group-hover:text-sky">Explore theme <span aria-hidden="true" className="ml-2">→</span></span></div></Link></article>;
+}
